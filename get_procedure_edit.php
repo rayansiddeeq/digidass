@@ -151,50 +151,59 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
 <link rel="stylesheet" href="https://npmcdn.com/flatpickr/dist/themes/material_blue.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script src="https://npmcdn.com/flatpickr/dist/l10n/ar.js"></script>
-<div class="modal" style="position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.6); z-index:9999;" onclick="if(event.target === this) this.remove()">
-    <div class="procedure-edit-modal-content" style="background:#fff; padding:18px; border-radius:10px; width:95%; max-width:1400px; max-height:90vh; overflow:auto; direction:rtl; box-shadow:0 6px 18px rgba(0,0,0,0.25);">
+<div class="modal" style="position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.65); z-index:9999; backdrop-filter: blur(3px);" onclick="if(event.target === this) this.remove()">
+    <div class="procedure-edit-modal-content" style="background:linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%); padding:24px; border-radius:16px; width:95%; max-width:1400px; max-height:90vh; overflow:auto; direction:rtl; box-shadow:0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05);">
     <form id="procedureEditorForm" method="post" action="update_procedure.php" enctype="multipart/form-data">
-  <div style="position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;background:#fff;z-index:10002;padding-bottom:8px;">
-        <h4 style="margin:0;"><?php echo $proc ? ' ' : 'إضافة إجراء جديد'; ?></h4>
-  <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-sm btn-outline-secondary" onclick="this.closest('.modal').remove()">إغلاق</button>
-          <button type="button" class="btn btn-sm btn-secondary" onclick="this.closest('.modal').remove()">إلغاء</button>
-          <button type="submit" class="btn btn-sm btn-primary">حفظ</button>
+  <div style="position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);z-index:10002;padding:16px 20px;border-radius:12px;box-shadow:0 4px 15px rgba(102,126,234,0.3);">
+        <h4 style="margin:0;color:#fff;font-size:22px;font-weight:600;letter-spacing:0.5px;"><?php echo $proc ? '✏️ تعديل الإجراء' : '➕ إضافة إجراء جديد'; ?></h4>
+  <div style="display:flex;gap:10px;align-items:center;">
+          <button type="button" class="btn btn-sm" style="background:#fff;color:#667eea;border:none;padding:8px 16px;border-radius:8px;font-weight:600;transition:all 0.3s;box-shadow:0 2px 8px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)';" onclick="this.closest('.modal').remove()">إغلاق</button>
+          <button type="submit" class="btn btn-sm" style="background:#10b981;color:#fff;border:none;padding:8px 20px;border-radius:8px;font-weight:600;transition:all 0.3s;box-shadow:0 2px 8px rgba(16,185,129,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(16,185,129,0.4)';" onmouseout="this.style.transform='';this.style.boxShadow='0 2px 8px rgba(16,185,129,0.3)';">💾 حفظ</button>
         </div>
       </div>
-<span style="font-size: 20px; font-weight: bold;">
-  المريض: <?php echo htmlspecialchars($patient_name); ?>
-</span>      <input type="hidden" name="procedure_id" value="<?php echo intval($proc['id'] ?? 0); ?>">
+<div style="background:linear-gradient(135deg, #667eea15 0%, #764ba215 100%);border:2px solid #667eea40;padding:14px 20px;border-radius:12px;margin-bottom:20px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(102,126,234,0.1);">
+  <span style="font-size:28px;">👤</span>
+  <div>
+    <div style="font-size:12px;color:#6b7280;font-weight:500;margin-bottom:2px;">اسم المريض</div>
+    <div style="font-size:20px;font-weight:700;color:#1f2937;"><?php echo htmlspecialchars($patient_name); ?></div>
+  </div>
+</div>      <input type="hidden" name="procedure_id" value="<?php echo intval($proc['id'] ?? 0); ?>">
       <input type="hidden" name="invoice_id" value="<?php echo intval($linked_invoice_id ?? 0); ?>">
       <input type="hidden" name="patient_id" value="<?php echo intval($invoice['patient_id'] ?? ($proc['patient_id'] ?? 0)); ?>">
       <!-- invoice editor: moved to top so it appears above chart and attachments -->
-      <div style="margin-bottom:10px;">
-        <div style="background:#f0f8ff;border:1px solid #b3d9ff;padding:12px;border-radius:8px;box-shadow:0 4px 10px rgba(16,32,64,0.04);">
-          <strong style="display:block;margin-bottom:8px;font-size:14px;color:#1e5a8e">💰 تحرير الفاتورة والإجراء المرتبط</strong>
-          <div style="display:flex;gap:12px;align-items:flex-start;">
-            <div style="flex:1;">
-              <label class="small" style="display:block;margin-bottom:6px;color:#556877">المبلغ الإجمالي</label>
-              <input class="form-control money-input" name="invoice_total" value="<?php echo rtrim(rtrim(e($invoice['total_amount'] ?? ''), '0'), '.'); ?>" autocomplete="off">
+      <div style="margin-bottom:20px;">
+        <div style="background:linear-gradient(135deg, #3b82f615 0%, #2563eb15 100%);border:2px solid #3b82f640;padding:20px;border-radius:16px;box-shadow:0 8px 20px rgba(59,130,246,0.12);">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+            <span style="font-size:28px;">💰</span>
+            <strong style="font-size:18px;color:#1e40af;font-weight:700;">تحرير الفاتورة والإجراء المرتبط</strong>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:16px;margin-bottom:16px;">
+            <div style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <label class="small" style="display:block;margin-bottom:8px;color:#6b7280;font-weight:600;font-size:13px;">💵 المبلغ الإجمالي</label>
+              <input class="form-control money-input" name="invoice_total" value="<?php echo rtrim(rtrim(e($invoice['total_amount'] ?? ''), '0'), '.'); ?>" autocomplete="off" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:600;transition:all 0.3s;" onfocus="this.style.borderColor='#3b82f6';this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
             </div>
-             <div style="flex:1;">
-              <label class="small" style="display:block;margin-bottom:6px;color:#556877">المبلغ المدفوع</label>
-              <input class="form-control money-input" name="invoice_paid" value="<?php echo rtrim(rtrim(e($invoice['paid_amount'] ?? ''), '0'), '.'); ?>" autocomplete="off">
+             <div style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <label class="small" style="display:block;margin-bottom:8px;color:#6b7280;font-weight:600;font-size:13px;">✅ المبلغ المدفوع</label>
+              <input class="form-control money-input" name="invoice_paid" value="<?php echo rtrim(rtrim(e($invoice['paid_amount'] ?? ''), '0'), '.'); ?>" autocomplete="off" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:16px;font-weight:600;transition:all 0.3s;" onfocus="this.style.borderColor='#10b981';this.style.boxShadow='0 0 0 3px rgba(16,185,129,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
             </div>
           </div>
-          <div style="margin-top:10px;">
-            <label class="small" style="display:block;margin-bottom:6px;color:#556877">📅 التاريخ (الإجراء والفاتورة)</label>
-            <input type="text" class="form-control" name="unified_date" id="editUnifiedDate" value="<?php echo e($invoice['invoice_date'] ?? ''); ?>" autocomplete="off" readonly style="cursor:pointer;background:#fff;">
+          <div style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <label class="small" style="display:block;margin-bottom:8px;color:#6b7280;font-weight:600;font-size:13px;">📅 التاريخ (الإجراء والفاتورة)</label>
+            <input type="text" class="form-control" name="unified_date" id="editUnifiedDate" value="<?php echo e($invoice['invoice_date'] ?? ''); ?>" autocomplete="off" readonly style="cursor:pointer;background:#fff;border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:15px;transition:all 0.3s;" onfocus="this.style.borderColor='#8b5cf6';this.style.boxShadow='0 0 0 3px rgba(139,92,246,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
           </div>
-          <div style="margin-top:10px;">
-            <label class="small" style="display:block;margin-bottom:6px;color:#556877">ملاحظات الاجراء</label>
-            <textarea class="form-control" name="invoice_notes" style="min-height:70px"><?php echo e($invoice['notes'] ?? ''); ?></textarea>
+          <div style="background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+            <label class="small" style="display:block;margin-bottom:8px;color:#6b7280;font-weight:600;font-size:13px;">📝 ملاحظات الاجراء</label>
+            <textarea class="form-control" name="invoice_notes" style="min-height:80px;border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;resize:vertical;transition:all 0.3s;" onfocus="this.style.borderColor='#f59e0b';this.style.boxShadow='0 0 0 3px rgba(245,158,11,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';"><?php echo e($invoice['notes'] ?? ''); ?></textarea>
           </div>
-          
+
         </div>
       </div>
-  <div style="display:grid; grid-template-columns: 1fr; gap:12px;">
-        <div style="background:#f0fff4;border:1px solid #b3e6c7;padding:12px;border-radius:8px;box-shadow:0 4px 10px rgba(16,32,64,0.04);">
-          <strong style="display:block;margin-bottom:12px;font-size:14px;color:#1e6e3e"> تفاصيل الإجراء ومخطط الأسنان</strong>
+  <div style="display:grid; grid-template-columns: 1fr; gap:20px;">
+        <div style="background:linear-gradient(135deg, #10b98115 0%, #059669 15 100%);border:2px solid #10b98140;padding:20px;border-radius:16px;box-shadow:0 8px 20px rgba(16,185,129,0.12);">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+            <span style="font-size:28px;">🦷</span>
+            <strong style="font-size:18px;color:#065f46;font-weight:700;">تفاصيل الإجراء ومخطط الأسنان</strong>
+          </div>
           <!-- procedure_name removed from UI per request; keep as hidden input to preserve data on submit -->
           <input type="hidden" name="procedure_name" value="<?php echo e($proc['procedure_name'] ?? ''); ?>">
           <!-- ملاحظات الإجراء أُزيلت حسب الطلب؛ نعرض المرفقات الحالية مع أزرار للحذف أدناه -->
@@ -205,51 +214,55 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
           <?php endif; ?>
 
           <?php if ($procedure_type === 'root'): // root canal specific fields ?>
-            <div class="mb-2"><label>نوع السيلر</label>
-              <select class="form-control" name="sealer_type">
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🔬 نوع السيلر</label>
+              <select class="form-control" name="sealer_type" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#10b981';this.style.boxShadow='0 0 0 3px rgba(16,185,129,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
                 <option value="">-- اختر --</option>
                 <?php foreach ($sealer_types as $st): ?>
                   <option value="<?php echo e($st); ?>" <?php if(($proc['sealer_type'] ?? '')===$st) echo 'selected'; ?>><?php echo e($st); ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
-            
-            <h6 style="margin-top: 15px;">قنوات الجذر</h6>
-            <div id="canalsContainer">
-              <?php if (!empty($canals) && is_array($canals)): foreach ($canals as $c): ?>
-                <div class="canal-row" style="display:flex;gap:8px;margin-bottom:6px;">
-                  <select name="canal[]" class="form-control">
-                    <option value="">-- اختر قناة --</option>
-                    <?php foreach ($canal_options as $co): ?>
-                      <option value="<?php echo e($co); ?>" <?php if(($c['canal'] ?? '')===$co) echo 'selected'; ?>><?php echo e($co); ?></option>
-                    <?php endforeach; ?>
-                  </select>
-                  <input name="wl[]" placeholder="WL" class="form-control" value="<?php echo e($c['wl'] ?? ''); ?>"autocomplete="off">
-                  <select name="size[]" class="form-control">
-                    <option value="">-- اختر الحجم --</option>
-                    <?php foreach ($canal_sizes as $cs): ?>
-                      <option value="<?php echo e($cs); ?>" <?php if(($c['size'] ?? '')===$cs) echo 'selected'; ?>><?php echo e($cs); ?></option>
-                    <?php endforeach; ?>
-                  </select>
-                  <input name="rp[]" placeholder="RP" class="form-control" value="<?php echo e($c['rp'] ?? ''); ?>"autocomplete="off">
-                  <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentNode.remove()">حذف</button>
-                </div>
-              <?php endforeach; endif; ?>
+
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>📍</span> قنوات الجذر</h6>
+              <div id="canalsContainer">
+                <?php if (!empty($canals) && is_array($canals)): foreach ($canals as $c): ?>
+                  <div class="canal-row" style="display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr auto;gap:10px;margin-bottom:10px;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;">
+                    <select name="canal[]" class="form-control" style="border:2px solid #e5e7eb;border-radius:8px;padding:8px 10px;font-size:13px;">
+                      <option value="">-- اختر قناة --</option>
+                      <?php foreach ($canal_options as $co): ?>
+                        <option value="<?php echo e($co); ?>" <?php if(($c['canal'] ?? '')===$co) echo 'selected'; ?>><?php echo e($co); ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                    <input name="wl[]" placeholder="WL" class="form-control" value="<?php echo e($c['wl'] ?? ''); ?>" autocomplete="off" style="border:2px solid #e5e7eb;border-radius:8px;padding:8px 10px;font-size:13px;">
+                    <select name="size[]" class="form-control" style="border:2px solid #e5e7eb;border-radius:8px;padding:8px 10px;font-size:13px;">
+                      <option value="">-- اختر الحجم --</option>
+                      <?php foreach ($canal_sizes as $cs): ?>
+                        <option value="<?php echo e($cs); ?>" <?php if(($c['size'] ?? '')===$cs) echo 'selected'; ?>><?php echo e($cs); ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                    <input name="rp[]" placeholder="RP" class="form-control" value="<?php echo e($c['rp'] ?? ''); ?>" autocomplete="off" style="border:2px solid #e5e7eb;border-radius:8px;padding:8px 10px;font-size:13px;">
+                    <button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:600;white-space:nowrap;" onclick="this.parentNode.remove()">🗑️ حذف</button>
+                  </div>
+                <?php endforeach; endif; ?>
+              </div>
+              <button type="button" class="btn btn-sm" style="background:#10b981;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;margin-top:8px;" id="addCanalBtn">➕ إضافة قناة</button>
             </div>
-            <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-outline-secondary" id="addCanalBtn">إضافة قناة</button></div>
-            
+
             <!-- جدول الحشوات النهائية الجديد -->
-            <h6 style="margin-top: 20px;">الحشوات النهائية</h6>
-            <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
-              <table class="table table-sm table-bordered" id="finalFillingsTable" style="width: 100%; table-layout: auto; white-space: nowrap;">
-                <thead>
-                  <tr>
-                    <th style="min-width: 100px; width: 30%;">نوع الحشوة</th>
-                    <th style="min-width: 80px; width: 25%;">اللون</th>
-                    <th style="min-width: 100px; width: 30%;">ملاحظات</th>
-                    <th style="width: 30px; min-width: 30px;">حذف</th>
-                  </tr>
-                </thead>
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>🔹</span> الحشوات النهائية</h6>
+              <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;border-radius:10px;border:1px solid #e5e7eb;">
+                <table class="table table-sm table-bordered" id="finalFillingsTable" style="width: 100%; table-layout: auto; white-space: nowrap;margin-bottom:0;border-radius:10px;overflow:hidden;">
+                  <thead>
+                    <tr style="background:linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                      <th style="min-width: 100px; width: 30%;color:#fff;font-weight:600;padding:12px;border:none;">نوع الحشوة</th>
+                      <th style="min-width: 80px; width: 25%;color:#fff;font-weight:600;padding:12px;border:none;">اللون</th>
+                      <th style="min-width: 100px; width: 30%;color:#fff;font-weight:600;padding:12px;border:none;">ملاحظات</th>
+                      <th style="width: 30px; min-width: 30px;color:#fff;font-weight:600;padding:12px;border:none;">حذف</th>
+                    </tr>
+                  </thead>
                 <tbody id="finalFillingsBody">
                   <?php if (!empty($final_fillings)): foreach ($final_fillings as $idx => $ff): 
                     // معالجة اللون إذا كان array
@@ -258,90 +271,95 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
                         $saved_color = !empty($saved_color[0]) ? $saved_color[0] : '';
                     }
                   ?>
-                  <tr>
-                    <td style="white-space: normal;">
-                      <select name="final_filling_type[]" class="form-control form-control-sm">
+                  <tr style="background:#f9fafb;transition:all 0.2s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background='#f9fafb'">
+                    <td style="white-space: normal;padding:10px;">
+                      <select name="final_filling_type[]" class="form-control form-control-sm" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
                         <option value="">-- اختر --</option>
                         <?php foreach ($filling_types as $ft): ?>
                           <option value="<?php echo e($ft); ?>" <?php if(($ff['type'] ?? '') === $ft) echo 'selected'; ?>><?php echo e($ft); ?></option>
                         <?php endforeach; ?>
                       </select>
                     </td>
-                    <td style="white-space: normal;">
-                      <select name="filling_color[]" class="form-control form-control-sm">
+                    <td style="white-space: normal;padding:10px;">
+                      <select name="filling_color[]" class="form-control form-control-sm" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
                         <option value="">-- اختر --</option>
                         <?php foreach ($filling_colors as $fc): ?>
                           <option value="<?php echo e($fc); ?>" <?php if($saved_color === $fc) echo 'selected'; ?>><?php echo e($fc); ?></option>
                         <?php endforeach; ?>
                       </select>
                     </td>
-                    <td style="white-space: normal;"><input type="text" name="filling_notes[]" class="form-control form-control-sm" value="<?php echo e($ff['notes'] ?? ''); ?>" placeholder="ملاحظات" style="width: 100%; max-width: 100%;"></td>
-                    <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()">×</button></td>
+                    <td style="white-space: normal;padding:10px;"><input type="text" name="filling_notes[]" class="form-control form-control-sm" value="<?php echo e($ff['notes'] ?? ''); ?>" placeholder="ملاحظات" style="width: 100%; max-width: 100%;border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;"></td>
+                    <td style="padding:10px;text-align:center;"><button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:600;" onclick="this.closest('tr').remove()">×</button></td>
                   </tr>
                   <?php endforeach; endif; ?>
                 </tbody>
               </table>
             </div>
-            <button type="button" class="btn btn-sm btn-outline-primary" id="addFinalFillingBtn">+ إضافة حشوة</button>
+            <button type="button" class="btn btn-sm" style="background:#10b981;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;margin-top:8px;" id="addFinalFillingBtn">➕ إضافة حشوة</button>
+            </div>
           <?php endif; ?>
 
           <?php if ($procedure_type === 'prosthesis'): // prosthesis fields ?>
-            <div class="mb-2"><label>Shade Guide</label>
-              <select class="form-control" name="prosthesis_shade">
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🎨 Shade Guide</label>
+              <select class="form-control" name="prosthesis_shade" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#8b5cf6';this.style.boxShadow='0 0 0 3px rgba(139,92,246,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
                 <option value="">-- اختر --</option>
                 <?php foreach ($shade_guides as $sg): ?>
                   <option value="<?php echo e($sg); ?>" <?php if(($proc['prosthesis_shade'] ?? '')===$sg) echo 'selected'; ?>><?php echo e($sg); ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
-            <div class="mb-2"><label>اسم المختبر</label>
-              <select class="form-control" name="prosthesis_lab">
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🏥 اسم المختبر</label>
+              <select class="form-control" name="prosthesis_lab" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#f59e0b';this.style.boxShadow='0 0 0 3px rgba(245,158,11,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
                 <option value="">-- اختر المختبر --</option>
                 <?php foreach ($labs as $lab): ?>
                   <option value="<?php echo e($lab); ?>" <?php if(($proc['prosthesis_lab'] ?? '') === $lab) echo 'selected'; ?>><?php echo e($lab); ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
-            
+
             <!-- جدول التركيبات الجديد -->
-            <h6 style="margin-top: 15px;">تفاصيل التركيبات</h6>
-            <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;">
-              <table class="table table-sm table-bordered" id="prosthesisTable" style="width: 100%; table-layout: auto; white-space: nowrap;">
-                <thead>
-                  <tr>
-                    <th style="min-width: 100px; width: 30%;">نوع التركيبة</th>
-                    <th style="min-width: 80px; width: 25%;">اللون</th>
-                    <th style="min-width: 120px; width: 35%;">ملاحظات</th>
-                    <th style="width: 30px; min-width: 30px;">حذف</th>
-                  </tr>
-                </thead>
-                <tbody id="prosthesisBody">
-                  <?php if (!empty($prosthesis_rows)): foreach ($prosthesis_rows as $idx => $pr): ?>
-                  <tr>
-                    <td style="white-space: normal;">
-                      <select name="prosthesis_type[]" class="form-control form-control-sm">
-                        <option value="">-- اختر --</option>
-                        <?php foreach ($prosthesis_types as $pt): ?>
-                          <option value="<?php echo e($pt); ?>" <?php if(($pr['type'] ?? '') === $pt) echo 'selected'; ?>><?php echo e($pt); ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </td>
-                    <td style="white-space: normal;">
-                      <select name="prosthesis_color[]" class="form-control form-control-sm">
-                        <option value="">-- اختر --</option>
-                        <?php foreach ($prosthesis_colors as $pc): ?>
-                          <option value="<?php echo e($pc); ?>" <?php if(($pr['color'] ?? '') === $pc) echo 'selected'; ?>><?php echo e($pc); ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </td>
-                    <td style="white-space: normal;"><input type="text" name="prosthesis_notes[]" class="form-control form-control-sm" value="<?php echo e($pr['notes'] ?? ''); ?>" placeholder="ملاحظات" style="width: 100%; max-width: 100%;"></td>
-                    <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()">×</button></td>
-                  </tr>
-                  <?php endforeach; endif; ?>
-                </tbody>
-              </table>
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>🔷</span> تفاصيل التركيبات</h6>
+              <div style="overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%;border-radius:10px;border:1px solid #e5e7eb;">
+                <table class="table table-sm table-bordered" id="prosthesisTable" style="width: 100%; table-layout: auto; white-space: nowrap;margin-bottom:0;border-radius:10px;overflow:hidden;">
+                  <thead>
+                    <tr style="background:linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                      <th style="min-width: 100px; width: 30%;color:#fff;font-weight:600;padding:12px;border:none;">نوع التركيبة</th>
+                      <th style="min-width: 80px; width: 25%;color:#fff;font-weight:600;padding:12px;border:none;">اللون</th>
+                      <th style="min-width: 120px; width: 35%;color:#fff;font-weight:600;padding:12px;border:none;">ملاحظات</th>
+                      <th style="width: 30px; min-width: 30px;color:#fff;font-weight:600;padding:12px;border:none;">حذف</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prosthesisBody">
+                    <?php if (!empty($prosthesis_rows)): foreach ($prosthesis_rows as $idx => $pr): ?>
+                    <tr style="background:#f9fafb;transition:all 0.2s;" onmouseover="this.style.background='#f3e8ff'" onmouseout="this.style.background='#f9fafb'">
+                      <td style="white-space: normal;padding:10px;">
+                        <select name="prosthesis_type[]" class="form-control form-control-sm" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
+                          <option value="">-- اختر --</option>
+                          <?php foreach ($prosthesis_types as $pt): ?>
+                            <option value="<?php echo e($pt); ?>" <?php if(($pr['type'] ?? '') === $pt) echo 'selected'; ?>><?php echo e($pt); ?></option>
+                          <?php endforeach; ?>
+                        </select>
+                      </td>
+                      <td style="white-space: normal;padding:10px;">
+                        <select name="prosthesis_color[]" class="form-control form-control-sm" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
+                          <option value="">-- اختر --</option>
+                          <?php foreach ($prosthesis_colors as $pc): ?>
+                            <option value="<?php echo e($pc); ?>" <?php if(($pr['color'] ?? '') === $pc) echo 'selected'; ?>><?php echo e($pc); ?></option>
+                          <?php endforeach; ?>
+                        </select>
+                      </td>
+                      <td style="white-space: normal;padding:10px;"><input type="text" name="prosthesis_notes[]" class="form-control form-control-sm" value="<?php echo e($pr['notes'] ?? ''); ?>" placeholder="ملاحظات" style="width: 100%; max-width: 100%;border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;"></td>
+                      <td style="padding:10px;text-align:center;"><button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:600;" onclick="this.closest('tr').remove()">×</button></td>
+                    </tr>
+                    <?php endforeach; endif; ?>
+                  </tbody>
+                </table>
+              </div>
+              <button type="button" class="btn btn-sm" style="background:#10b981;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;margin-top:8px;" id="addProsthesisBtn">➕ إضافة تركيبة</button>
             </div>
-            <button type="button" class="btn btn-sm btn-outline-primary" id="addProsthesisBtn">+ إضافة تركيبة</button>
           <?php endif; ?>
 
           <?php if ($procedure_type === 'implant'): // implant fields ?>
