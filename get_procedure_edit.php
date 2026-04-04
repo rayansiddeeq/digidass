@@ -558,58 +558,71 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
             </div>
           <?php endif; ?>
           <!-- replaced interactive chart with editable tooth_number field and read-only display chart based on invoice.selected_teeth -->
-          <div style="background:#faf5ff;border:1px solid #e0d4f7;padding:10px;border-radius:8px;margin-bottom:8px;overflow:hidden;">
-            <strong style="display:block;margin-bottom:6px;color:#6b46c1"> مخطط الأسنان</strong>
-            <div style="margin-top:10px;text-align:center;">
-              <div class="dental-chart-display" data-selected="<?php echo e($invoice['selected_teeth'] ?? $proc['tooth_number'] ?? ''); ?>" style="padding:8px;background:#fff;border-radius:8px;margin-top:6px;border:1px solid #eef6ff;display:inline-block;"></div>
+          <div style="background:linear-gradient(135deg, #8b5cf615 0%, #7c3aed15 100%);border:2px solid #8b5cf640;padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 15px rgba(139,92,246,0.1);">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <span style="font-size:28px;">🦷</span>
+              <strong style="font-size:18px;color:#6b21a8;font-weight:700;">مخطط الأسنان</strong>
+            </div>
+            <div style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.05);text-align:center;">
+              <div class="dental-chart-display" data-selected="<?php echo e($invoice['selected_teeth'] ?? $proc['tooth_number'] ?? ''); ?>" style="padding:12px;background:linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);border-radius:10px;border:2px solid #e9d5ff;display:inline-block;box-shadow:inset 0 2px 6px rgba(139,92,246,0.05);"></div>
             </div>
           </div>
             <!-- cosmetic fillings editable table (show only for filling procedures) -->
             <?php if ($procedure_type === 'filling'): ?>
-            <div style="margin-top:10px;">
-              <strong>تفاصيل الحشوات </strong>
-              <table id="cosmeticTable" class="table table-sm table-bordered" style="width:100%; margin-top:6px; background:#fff;">
-                <thead><tr><th>النوع</th><th>اللون</th><th>ملاحظات</th><th style="width:90px">إجراءات</th></tr></thead>
-                <tbody>
-                <?php
-                  // populate from JSON if exists
-                  $cf = [];
-                  if (!empty($proc['cosmetic_fillings'])) {
-                    $tmp = json_decode($proc['cosmetic_fillings'], true);
-                    if (is_array($tmp)) $cf = $tmp;
-                  }
-                  if (empty($cf)) $cf = [];
-                  foreach ($cf as $r):
-                ?>
-                  <tr>
-                    <td>
-                      <select class="form-control form-control-sm cosmetic-type-select" name="cosmetic_type[]">
-                        <option value="">-- اختر --</option>
-                        <?php foreach ($filling_types as $ft): ?>
-                          <option value="<?php echo e($ft); ?>" <?php if(($r['type'] ?? '')===$ft) echo 'selected'; ?>><?php echo e($ft); ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </td>
-                    <td>
-                      <select class="form-control form-control-sm cosmetic-color-select" name="cosmetic_color[]">
-                        <option value="">-- اختر --</option>
-                        <?php foreach ($filling_colors as $fc): ?>
-                          <option value="<?php echo e($fc); ?>" <?php if(($r['color'] ?? '')===$fc) echo 'selected'; ?>><?php echo e($fc); ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </td>
-                    <td><input class="form-control form-control-sm" name="cosmetic_notes[]" value="<?php echo e($r['notes'] ?? ''); ?>" autocomplete="off">
-</td>
-                    <td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove();">حذف</button></td>
-                  </tr>
-                <?php endforeach; ?>
-                </tbody>
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>💎</span> تفاصيل الحشوات</h6>
+              <div style="overflow-x: auto;border-radius:10px;border:1px solid #e5e7eb;">
+                <table id="cosmeticTable" class="table table-sm table-bordered" style="width:100%;margin-bottom:0;border-radius:10px;overflow:hidden;">
+                  <thead>
+                    <tr style="background:linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                      <th style="color:#fff;font-weight:600;padding:12px;border:none;">النوع</th>
+                      <th style="color:#fff;font-weight:600;padding:12px;border:none;">اللون</th>
+                      <th style="color:#fff;font-weight:600;padding:12px;border:none;">ملاحظات</th>
+                      <th style="width:90px;color:#fff;font-weight:600;padding:12px;border:none;">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                  <?php
+                    // populate from JSON if exists
+                    $cf = [];
+                    if (!empty($proc['cosmetic_fillings'])) {
+                      $tmp = json_decode($proc['cosmetic_fillings'], true);
+                      if (is_array($tmp)) $cf = $tmp;
+                    }
+                    if (empty($cf)) $cf = [];
+                    foreach ($cf as $r):
+                  ?>
+                    <tr style="background:#f9fafb;transition:all 0.2s;" onmouseover="this.style.background='#d1fae5'" onmouseout="this.style.background='#f9fafb'">
+                      <td style="padding:10px;">
+                        <select class="form-control form-control-sm cosmetic-type-select" name="cosmetic_type[]" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
+                          <option value="">-- اختر --</option>
+                          <?php foreach ($filling_types as $ft): ?>
+                            <option value="<?php echo e($ft); ?>" <?php if(($r['type'] ?? '')===$ft) echo 'selected'; ?>><?php echo e($ft); ?></option>
+                          <?php endforeach; ?>
+                        </select>
+                      </td>
+                      <td style="padding:10px;">
+                        <select class="form-control form-control-sm cosmetic-color-select" name="cosmetic_color[]" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
+                          <option value="">-- اختر --</option>
+                          <?php foreach ($filling_colors as $fc): ?>
+                            <option value="<?php echo e($fc); ?>" <?php if(($r['color'] ?? '')===$fc) echo 'selected'; ?>><?php echo e($fc); ?></option>
+                          <?php endforeach; ?>
+                        </select>
+                      </td>
+                      <td style="padding:10px;"><input class="form-control form-control-sm" name="cosmetic_notes[]" value="<?php echo e($r['notes'] ?? ''); ?>" autocomplete="off" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
+                      </td>
+                      <td style="padding:10px;text-align:center;"><button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:600;" onclick="this.closest('tr').remove();">حذف</button></td>
+                    </tr>
+                  <?php endforeach; ?>
+                  </tbody>
               </table>
-              <div style="text-align:left;"><button type="button" id="addCosmeticRow" class="btn btn-sm btn-outline-primary">إضافة حشوة جديدة</button></div>
+            </div>
+            <button type="button" id="addCosmeticRow" class="btn btn-sm" style="background:#10b981;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;margin-top:8px;">➕ إضافة حشوة جديدة</button>
             </div>
             <?php endif; ?>
             <!-- existing attachments will be rendered below -->
-            <div id="existingAttachments" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+            <div id="existingAttachments" style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>📎</span> المرفقات المحفوظة</h6>
               <?php
                 // attachments stored as JSON or comma-separated or single path
                 $attachments = [];
@@ -617,22 +630,32 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
                     $a = json_decode($proc['attachment'], true);
                     if (is_array($a)) $attachments = $a; else $attachments = array_filter(array_map('trim', explode(',', $proc['attachment'])));
                 }
+                if (empty($attachments)):
+              ?>
+                <p style="color:#6b7280;margin:0;text-align:center;padding:20px;background:#f9fafb;border-radius:8px;">لا توجد مرفقات محفوظة</p>
+              <?php else:
                 foreach ($attachments as $att):
               ?>
-                <div class="attach-row" data-path="<?php echo e($att); ?>">
-                  <a href="<?php echo e($att); ?>" target="_blank" style="margin-right:8px;"><?php echo e(basename($att)); ?></a>
-                  <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteProcedureFile(<?php echo intval($proc['id'] ?? 0); ?>, '<?php echo addslashes($att); ?>', 'attachment', this)">حذف</button>
+                <div class="attach-row" data-path="<?php echo e($att); ?>" style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;margin-bottom:8px;transition:all 0.2s;" onmouseover="this.style.background='#eff6ff';this.style.borderColor='#3b82f6'" onmouseout="this.style.background='#f9fafb';this.style.borderColor='#e5e7eb'">
+                  <a href="<?php echo e($att); ?>" target="_blank" style="color:#3b82f6;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px;"><span>📄</span><?php echo e(basename($att)); ?></a>
+                  <button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-weight:600;" onclick="deleteProcedureFile(<?php echo intval($proc['id'] ?? 0); ?>, '<?php echo addslashes($att); ?>', 'attachment', this)">🗑️ حذف</button>
                 </div>
-              <?php endforeach; ?>
+              <?php endforeach; endif; ?>
             </div>
           </div>
 
-          <div style="background:#fff8f0;border:1px solid #ffd9b3;padding:12px;border-radius:8px;margin-top:15px;">
-            <strong style="display:block;margin-bottom:10px;font-size:13px;color:#c87400;">📷 الأشعة</strong>
-            <div class="mb-2"><label style="font-size:12px;color:#666;">إضافة أشعة جديدة</label><input type="file" name="procedure_xray[]" class="form-control" multiple></div>
-            <div class="mb-2">
-              <label style="display:block;margin-bottom:8px;color:#c87400;font-weight:600;font-size:12px;">أشعة محفوظة</label>
-              <div id="existingXrays" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;padding:10px;background:#fffaf5;border-radius:8px;min-height:60px;border:1px solid #ffe6cc;">
+          <div style="background:linear-gradient(135deg, #f59e0b15 0%, #d9770615 100%);border:2px solid #f59e0b40;padding:20px;border-radius:16px;margin-top:20px;box-shadow:0 4px 15px rgba(245,158,11,0.1);">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+              <span style="font-size:28px;">📷</span>
+              <strong style="font-size:18px;color:#d97706;font-weight:700;">الأشعة</strong>
+            </div>
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+              <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">➕ إضافة أشعة جديدة</label>
+              <input type="file" name="procedure_xray[]" class="form-control" multiple style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#f59e0b';this.style.boxShadow='0 0 0 3px rgba(245,158,11,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
+            </div>
+            <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+              <label style="display:block;margin-bottom:12px;color:#374151;font-weight:600;font-size:14px;">💾 أشعة محفوظة</label>
+              <div id="existingXrays" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;padding:16px;background:#fafafa;border-radius:12px;min-height:80px;border:2px dashed #e5e7eb;">
               <?php
                 $xrays = [];
                 if (!empty($proc['procedure_xray'])) {
@@ -641,17 +664,17 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
                 }
                 if (empty($xrays)):
               ?>
-                <p style="color:#6c757d;margin:0;width:100%;text-align:center;">لا توجد أشعة محفوظة</p>
+                <p style="color:#6b7280;margin:0;grid-column:1/-1;text-align:center;padding:20px;">لا توجد أشعة محفوظة</p>
               <?php else:
                 foreach ($xrays as $index => $xr):
                   $safe_xr = htmlspecialchars($xr, ENT_QUOTES);
               ?>
-                <div class="xray-thumbnail-container" data-path="<?php echo e($xr); ?>" style="position:relative;display:inline-block;">
-                  <div class="xray-thumbnail" style="position:relative;cursor:pointer;border:2px solid #007bff;border-radius:8px;overflow:hidden;transition:transform 0.2s;" onclick="openXrayViewer('<?php echo $safe_xr; ?>', <?php echo $index; ?>)" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <img src="<?php echo e($xr); ?>" alt="أشعة" style="width:100px;height:100px;object-fit:cover;display:block;">
-                    <div style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.7);color:white;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:bold;"><?php echo $index + 1; ?></div>
+                <div class="xray-thumbnail-container" data-path="<?php echo e($xr); ?>" style="position:relative;">
+                  <div class="xray-thumbnail" style="position:relative;cursor:pointer;border:3px solid #3b82f6;border-radius:12px;overflow:hidden;transition:all 0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.1);" onclick="openXrayViewer('<?php echo $safe_xr; ?>', <?php echo $index; ?>)" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 20px rgba(59,130,246,0.3)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 10px rgba(0,0,0,0.1)'">
+                    <img src="<?php echo e($xr); ?>" alt="أشعة" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;">
+                    <div style="position:absolute;top:6px;right:6px;background:linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);color:white;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,0.2);">#<?php echo $index + 1; ?></div>
                   </div>
-                  <button type="button" class="btn btn-sm btn-danger" style="position:absolute;bottom:4px;left:4px;padding:2px 8px;font-size:11px;opacity:0.9;z-index:10;" onclick="event.stopPropagation();deleteProcedureFile(<?php echo intval($proc['id'] ?? 0); ?>, '<?php echo addslashes($xr); ?>', 'xray', this)" title="حذف الأشعة">🗑️</button>
+                  <button type="button" class="btn btn-sm" style="position:absolute;bottom:6px;left:6px;background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(239,68,68,0.3);z-index:10;" onclick="event.stopPropagation();deleteProcedureFile(<?php echo intval($proc['id'] ?? 0); ?>, '<?php echo addslashes($xr); ?>', 'xray', this)" title="حذف الأشعة">🗑️</button>
                 </div>
               <?php endforeach; endif; ?>
               </div>
