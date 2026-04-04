@@ -363,109 +363,118 @@ if (empty($prosthesis_rows) && (!empty($proc['prosthesis_type']) || !empty($proc
           <?php endif; ?>
 
           <?php if ($procedure_type === 'implant'): // implant fields ?>
-           <div class="mb-2">
-  <label>هل تم استخدام bone graft؟</label>
-  <select class="form-control" name="used_bone_graft">
-    <option value="لا" <?php if(($proc['used_bone_graft'] ?? '') === 'لا') echo 'selected'; ?>>لا</option>
-    <option value="نعم" <?php if(($proc['used_bone_graft'] ?? '') === 'نعم') echo 'selected'; ?>>نعم</option>
-  </select>
-</div>
+           <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🦴 هل تم استخدام bone graft؟</label>
+            <select class="form-control" name="used_bone_graft" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#06b6d4';this.style.boxShadow='0 0 0 3px rgba(6,182,212,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
+              <option value="لا" <?php if(($proc['used_bone_graft'] ?? '') === 'لا') echo 'selected'; ?>>لا</option>
+              <option value="نعم" <?php if(($proc['used_bone_graft'] ?? '') === 'نعم') echo 'selected'; ?>>نعم</option>
+            </select>
+          </div>
 
-            <div class="mb-2">
-  <label>نوع التركيبة النهائي</label>
-  <select class="form-control" name="implant_final_type">
-    <option value="">-- اختر --</option>
-    <?php foreach ($implant_final_type_values as $it): ?>
-      <option value="<?php echo e($it); ?>" <?php if(($proc['implant_final_type'] ?? '')===$it) echo 'selected'; ?>>
-        <?php echo e($it); ?>
-      </option>
-    <?php endforeach; ?>
-  </select>
-</div>
+          <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🔧 نوع التركيبة النهائي</label>
+            <select class="form-control" name="implant_final_type" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#8b5cf6';this.style.boxShadow='0 0 0 3px rgba(139,92,246,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
+              <option value="">-- اختر --</option>
+              <?php foreach ($implant_final_type_values as $it): ?>
+                <option value="<?php echo e($it); ?>" <?php if(($proc['implant_final_type'] ?? '')===$it) echo 'selected'; ?>>
+                  <?php echo e($it); ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
 
-            <div class="mb-2"><label>لون التركيبة النهائي</label>
-              <select class="form-control" name="implant_final_color">
-                <option value="">-- اختر --</option>
-                <?php foreach ($prosthesis_colors as $pc): ?>
-                  <option value="<?php echo e($pc); ?>" <?php if(($proc['implant_final_color'] ?? '')===$pc) echo 'selected'; ?>><?php echo e($pc); ?></option>
-                <?php endforeach; ?>
-              </select>
-            </div>
-            <div class="mb-2"><label>اسم المختبر</label>
-              <select class="form-control" name="implant_lab_name">
-                <option value="">-- اختر المختبر --</option>
-                <?php foreach ($labs as $lab): ?>
-                  <option value="<?php echo e($lab); ?>" <?php if(($proc['implant_lab_name'] ?? '') === $lab) echo 'selected'; ?>><?php echo e($lab); ?></option>
-                <?php endforeach; ?>
-              </select>
-            </div>
-           <h6>سجل الزراعات</h6>
-            <div style="background:#fff;border:1px solid #dee2e6;border-radius:6px;overflow:hidden;">
-              <table class="table table-sm mb-0" id="implantsTable">
-                <thead style="background:#e9ecef;">
-                  <tr>
-                    <th style="width:150px;">النوع</th>
-                    <th style="width:120px;">الشركة</th>
-                    <th style="width:80px;">الطول</th>
-                    <th style="width:80px;">القطر</th>
-                    <th style="width:80px;">رقم السن</th>
-                    <th style="min-width:40px;">ملاحظات</th>
-                    <th style="width:80px;text-align:center;">إجراءات</th>
+          <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🎨 لون التركيبة النهائي</label>
+            <select class="form-control" name="implant_final_color" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#f59e0b';this.style.boxShadow='0 0 0 3px rgba(245,158,11,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
+              <option value="">-- اختر --</option>
+              <?php foreach ($prosthesis_colors as $pc): ?>
+                <option value="<?php echo e($pc); ?>" <?php if(($proc['implant_final_color'] ?? '')===$pc) echo 'selected'; ?>><?php echo e($pc); ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🏥 اسم المختبر</label>
+            <select class="form-control" name="implant_lab_name" style="border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;transition:all 0.3s;" onfocus="this.style.borderColor='#10b981';this.style.boxShadow='0 0 0 3px rgba(16,185,129,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';">
+              <option value="">-- اختر المختبر --</option>
+              <?php foreach ($labs as $lab): ?>
+                <option value="<?php echo e($lab); ?>" <?php if(($proc['implant_lab_name'] ?? '') === $lab) echo 'selected'; ?>><?php echo e($lab); ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+            <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>📋</span> سجل الزراعات</h6>
+            <div style="overflow-x:auto;border-radius:10px;border:1px solid #e5e7eb;">
+              <table class="table table-sm mb-0" id="implantsTable" style="width:100%;margin-bottom:0;border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr style="background:linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                    <th style="width:150px;color:#fff;font-weight:600;padding:12px;border:none;">النوع</th>
+                    <th style="width:120px;color:#fff;font-weight:600;padding:12px;border:none;">الشركة</th>
+                    <th style="width:80px;color:#fff;font-weight:600;padding:12px;border:none;">الطول</th>
+                    <th style="width:80px;color:#fff;font-weight:600;padding:12px;border:none;">القطر</th>
+                    <th style="width:80px;color:#fff;font-weight:600;padding:12px;border:none;">رقم السن</th>
+                    <th style="min-width:40px;color:#fff;font-weight:600;padding:12px;border:none;">ملاحظات</th>
+                    <th style="width:80px;text-align:center;color:#fff;font-weight:600;padding:12px;border:none;">إجراءات</th>
                   </tr>
                 </thead>
                 <tbody id="implantsContainer">
                   <?php if (!empty($implants) && is_array($implants)): foreach ($implants as $r): ?>
-                    <tr class="implant-row">
-                      <td>
-                        <select name="implant_type[]" class="form-control form-control-sm">
+                    <tr class="implant-row" style="background:#f9fafb;transition:all 0.2s;" onmouseover="this.style.background='#cffafe'" onmouseout="this.style.background='#f9fafb'">
+                      <td style="padding:10px;">
+                        <select name="implant_type[]" class="form-control form-control-sm" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
                           <option value="">-- اختر نوع --</option>
                           <?php foreach ($implant_types as $it): ?>
                             <option value="<?php echo e($it); ?>" <?php if(($r['type'] ?? '')===$it) echo 'selected'; ?>><?php echo e($it); ?></option>
                           <?php endforeach; ?>
                         </select>
                       </td>
-                      <td>
-                        <select name="implant_brand[]" class="form-control form-control-sm">
+                      <td style="padding:10px;">
+                        <select name="implant_brand[]" class="form-control form-control-sm" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;">
                           <option value="">-- اختر الشركة --</option>
                           <?php foreach ($implant_brands as $ib): ?>
                             <option value="<?php echo e($ib); ?>" <?php if(($r['brand'] ?? '')===$ib) echo 'selected'; ?>><?php echo e($ib); ?></option>
                           <?php endforeach; ?>
                         </select>
                       </td>
-                      <td><input name="implant_length[]" placeholder="الطول" class="form-control form-control-sm" value="<?php echo e($r['length'] ?? ''); ?>"></td>
-                      <td><input name="implant_diameter[]" placeholder="القطر" class="form-control form-control-sm" value="<?php echo e($r['diameter'] ?? ''); ?>"></td>
-                     <td>
-                        <input name="implant_tooth[]" readonly placeholder="اختر السن" class="form-control form-control-sm implant-tooth-input" value="<?php echo e($r['tooth'] ?? $r['tooth_number'] ?? ''); ?>" style="cursor:pointer;background:#fff;" onclick="openImplantToothSelector(this)">
+                      <td style="padding:10px;"><input name="implant_length[]" placeholder="الطول" class="form-control form-control-sm" value="<?php echo e($r['length'] ?? ''); ?>" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;"></td>
+                      <td style="padding:10px;"><input name="implant_diameter[]" placeholder="القطر" class="form-control form-control-sm" value="<?php echo e($r['diameter'] ?? ''); ?>" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;"></td>
+                     <td style="padding:10px;">
+                        <input name="implant_tooth[]" readonly placeholder="اختر السن" class="form-control form-control-sm implant-tooth-input" value="<?php echo e($r['tooth'] ?? $r['tooth_number'] ?? ''); ?>" style="cursor:pointer;background:#fff;border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;" onclick="openImplantToothSelector(this)">
                       </td>
-                      <td><input name="implant_notes[]" placeholder="ملاحظات" class="form-control form-control-sm" value="<?php echo e($r['notes'] ?? ''); ?>"></td>
-                      <td style="text-align:center;">
-                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove()">حذف</button>
+                      <td style="padding:10px;"><input name="implant_notes[]" placeholder="ملاحظات" class="form-control form-control-sm" value="<?php echo e($r['notes'] ?? ''); ?>" style="border:2px solid #e5e7eb;border-radius:8px;padding:6px 10px;font-size:13px;"></td>
+                      <td style="text-align:center;padding:10px;">
+                        <button type="button" class="btn btn-sm" style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:600;" onclick="this.closest('tr').remove()">🗑️</button>
                       </td>
                     </tr>
                   <?php endforeach; endif; ?>
                 </tbody>
               </table>
             </div>
-            <div style="margin-top:6px;"><button type="button" class="btn btn-sm btn-outline-secondary" id="addImplantBtn">إضافة سطر زراعة</button></div>
+            <button type="button" class="btn btn-sm" style="background:#10b981;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;margin-top:8px;" id="addImplantBtn">➕ إضافة سطر زراعة</button>
+          </div>
           <?php endif; ?>
 
           <?php if ($procedure_type === 'orthodontic'): // orthodontic fields ?>
-            <div style="background:#f4f8ff;border:1px solid #c9d8f0;padding:13px;border-radius:8px;margin-bottom:15px;">
-              <h5 style="margin:0 0 12px 0;color:#214a80;font-size:15px;">🦷 معلومات التقويم</h5>
-              
-              <div class="mb-3">
-                <label style="display:block;margin-bottom:6px;font-weight:bold;">شكوى المريض الرئيسية</label>
-                <textarea class="form-control" name="chief_complaint" style="min-height:80px;" placeholder="أدخل شكوى المريض الرئيسية..."><?php echo e($proc['chief_complaint'] ?? ''); ?></textarea>
+            <div style="background:linear-gradient(135deg, #3b82f615 0%, #2563eb15 100%);border:2px solid #3b82f640;padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 15px rgba(59,130,246,0.1);">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+                <span style="font-size:28px;">🦷</span>
+                <h5 style="margin:0;color:#1e40af;font-size:18px;font-weight:700;">معلومات التقويم</h5>
               </div>
-              
-              <div class="mb-3">
-                <label style="display:block;margin-bottom:6px;font-weight:bold;">التشخيص</label>
-                <textarea class="form-control" name="diagnosis" style="min-height:80px;" placeholder="أدخل التشخيص..."><?php echo e($proc['diagnosis'] ?? ''); ?></textarea>
+
+              <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+                <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">📝 شكوى المريض الرئيسية</label>
+                <textarea class="form-control" name="chief_complaint" style="min-height:80px;border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;resize:vertical;transition:all 0.3s;" placeholder="أدخل شكوى المريض الرئيسية..." onfocus="this.style.borderColor='#3b82f6';this.style.boxShadow='0 0 0 3px rgba(59,130,246,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';"><?php echo e($proc['chief_complaint'] ?? ''); ?></textarea>
               </div>
-              
-              <div class="mb-3">
-                <label style="display:block;margin-bottom:8px;font-weight:bold;">زيارات التقويم</label>
-                <div style="background:#f7fbff;border:1px solid #c7d7ee;border-radius:7px;overflow:hidden;box-shadow:0 2px 8px rgba(33,74,128,.08);">
+
+              <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+                <label style="display:block;margin-bottom:10px;color:#374151;font-weight:600;font-size:14px;">🔬 التشخيص</label>
+                <textarea class="form-control" name="diagnosis" style="min-height:80px;border:2px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px;resize:vertical;transition:all 0.3s;" placeholder="أدخل التشخيص..." onfocus="this.style.borderColor='#10b981';this.style.boxShadow='0 0 0 3px rgba(16,185,129,0.1)';" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none';"><?php echo e($proc['diagnosis'] ?? ''); ?></textarea>
+              </div>
+
+              <div style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;">
+                <h6 style="margin:0 0 14px 0;color:#374151;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;"><span>📅</span> زيارات التقويم</h6>
+                <div style="overflow-x:auto;border-radius:10px;border:1px solid #e5e7eb;">
                   <table class="table table-sm mb-0 orthodontic-visits-compact" id="orthodonticVisitsTable">
                     <thead style="background:#eaf1fb;">
                       <tr>
